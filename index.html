@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Κράτηση Ραντεβού</title>
+  <link rel="icon" href="b-r.png" type="image/png" />
+
+  <!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+<a href="index.html">
+  <img src="book-reservation-logo.png" alt="Book Reservation" class="logo" id="logo-img">
+</a>
+<div class="switch-buttons">
+  <button id="lightBtn" onclick="setTheme('light')">Ανοιχτό</button>
+  <button id="darkBtn" onclick="setTheme('dark')">Σκούρο</button>
+</div>
+    <button class="login-button-desktop" id="loginButton" onclick="window.open('login.html', '_blank')">Log In</button>
+
+  </header>
+
+  <!-- Κύριο Περιεχόμενο -->
+  <main class="wrapper">
+    <h1>Κλείσε Ραντεβού</h1>
+
+    <!-- Ενότητα 1: Ημερομηνία και Ώρα -->
+    <div class="section">
+      <label for="date">Ημερομηνία:</label>
+      <input type="date" id="date" required />
+
+      <label for="time">Ώρα:</label>
+      <input type="time" id="time" required />
+    </div>
+
+    <!-- Ενότητα 2: Επιλογή Υπηρεσιών -->
+    <div class="section">
+      <p><strong>Υπηρεσίες:</strong></p>
+      <label><input type="checkbox" class="service" value="Κούρεμα" data-price="14" /> Κούρεμα (€14)</label>
+      <label><input type="checkbox" class="service" value="Πλαϊνό" data-price="8" /> Πλαϊνό (€8)</label>
+      <label><input type="checkbox" class="service" value="Λούσιμο" data-price="10" /> Λούσιμο (€10)</label>
+      <p>Συνολικό Κόστος: <span id="totalPrice">€0</span></p>
+    </div>
+
+    <!-- Ενότητα 3: Επιλογή Κομμωτή -->
+    <div class="section">
+      <p><strong style="font-size: 18px;">Επιλέξτε Κομμωτή:</strong></p>
+      <div class="hairdresser-grid">
+        <label>
+          <input type="radio" name="hairdresser" value="Μαρία" required />
+          <img src="image1.png" alt="Μαρία" />
+          <div>Μαρία</div>
+        </label>
+        <label>
+          <input type="radio" name="hairdresser" value="Αντώνης" required />
+          <img src="image2.png" alt="Αντώνης" />
+          <div>Αντώνης</div>
+        </label>
+        <label>
+          <input type="radio" name="hairdresser" value="Έλενα" required />
+          <img src="image3.png" alt="Έλενα" />
+          <div>Έλενα</div>
+        </label>
+        <label>
+          <input type="radio" name="hairdresser" value="Γιώργος" required />
+          <img src="image4.png" alt="Γιώργος" />
+          <div>Γιώργος</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Ενότητα 4: Στοιχεία Πελάτη -->
+    <form id="bookingForm" class="section">
+      <label for="phone">Κινητό:</label>
+      <input type="tel" id="phone" required />
+
+      <label for="name">Όνομα:</label>
+      <input type="text" id="name" required />
+
+      <label for="surname">Επώνυμο:</label>
+      <input type="text" id="surname" required />
+
+      <button type="submit">Υποβολή Κράτησης</button>
+    </form>
+
+    <p id="successMessage" style="display: none; color: green">✅ Η κράτηση καταχωρήθηκε!</p>
+  </main>
+<!-- Επικοινωνία για βοήθεια -->
+<div class="help-contact" style="text-align: center; margin-top: 50px; padding: 20px 10px; font-size: 16px; background-color: #f2f2f2; border-top: 1px solid #ccc;">
+  📞 Για περισσότερες πληροφορίες ή βοήθεια σχετικά με τις κρατήσεις, καλέστε μας στο
+  <a href="tel:210762735" style="color: #2a2a2a; font-weight: bold; text-decoration: none; border-bottom: 1px dashed #2a2a2a;">
+    210-76-27-35
+  </a>
+</div>
+
+
+  <!-- Firebase Auth Modal -->
+  <div id="authModal" style="display:none;"></div>
+
+  <!-- Scripts -->
+ <script type="module" src="script.js"></script>
+
+</body>
+</html>
